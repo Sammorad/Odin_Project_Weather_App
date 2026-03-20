@@ -1,0 +1,81 @@
+body{
+    background-color: #19B2FF   ;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    min-height: 100vh;
+    
+ 
+
+}
+.headings{
+    display: flex;
+    justify-content: space-between;
+    border: 2px solid black;
+    padding: 0 25px 0px;
+    margin: 0px;
+    
+
+}
+img{
+    height: 100px;
+    width: 80px;
+}
+.subheading{
+    display: flex;
+    justify-content: space-around;
+    margin: 0px;
+    padding: 0px;
+
+}
+.location{
+    /*location contains both the form and its displayed result*/
+    justify-self: center;
+    width: 85%;
+    border: solid black 2px;
+    
+}
+input, button{
+    height: 60px;
+   
+}
+.inputText{
+    /*styling the input area*/
+    width: 300px;
+    background-color: purple;
+    border-radius: 15px;
+    
+}
+.searchButton{
+    /*to style the search button*/
+    width: 120px;
+}
+.showDailyTemp{
+    /*to style the area where the daily temperature, feellike, pressure and others are shown*/
+    background-color: white;
+    width: 75%;
+    display: flex;
+    flex-direction: column;
+    justify-self: center;
+    margin: 10px;
+    align-items: center;
+   
+}
+.otheritems{
+  display: grid;
+  
+    grid-template-columns: repeat(2, 1fr);
+
+    border: solid black 2px;
+    width: 80%;
+    
+    
+}
+.inners{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: solid black 2px;
+    margin: 10px;
+    
+    
+}
