@@ -7,7 +7,7 @@ import cloudImage from "./images/weather-cloudy.svg"
 const CONFIG = {
   UNITS : {
     CELSIUS: {label:"Celsius", queryParam: "units=metric", symbol: "C"  },
-    FAHRENHEIT: {label: "Faherenheit", queryParam: "", symbol: "F"}
+    FAHRENHEIT: {label: "Fahrenheit", queryParam: "", symbol: "F"}
   },
   API_BASE: "https://api.openweathermap.org/data/2.5/weather",
   API_KEY: "685ec77048c2d6b6456089798d0d62d3"
@@ -29,15 +29,6 @@ subheading.classList.add("subheading")
 weatherNow.innerText = "Weather Now"
 weatherNow.classList.add("heading")
 cloud.src = cloudImage
-
-const fahrenheit = document.createElement("option")
-fahrenheit.value= "Fahrenheit"
-fahrenheit.innerText = "Fahrenheit";
-const celsius = document.createElement("option");
-celsius.value = "Celsius"
-celsius.innerText = "Celsius"
-units.appendChild(celsius)
-units.appendChild(fahrenheit)
 subheading.appendChild(cloud)
 subheading.appendChild(weatherNow)
 headings.appendChild(subheading)
@@ -50,17 +41,16 @@ function createWeatherDetail(label, value){
   container.classList.add("inners")
   const labelEl = document.createElement("H3")
   labelEl.innerText = label
-  const valueE1 = document.createElement("h3")
-  valueE1.innerText = value
-  container.append(labelEl, valueE1)
+  const valueEl = document.createElement("h3")
+  valueEl.innerText = value
+  container.append(labelEl, valueEl)
   return container
 }
-search.addEventListener("click", async (event)=>{
+document.querySelector(".location").addEventListener("submit", async (event)=>{
     event.preventDefault()
-    let selectedUnit 
     try{
-      const location = locationValue.value
-      let unit
+    const location = locationValue.value
+      
     const unitConfig = CONFIG.UNITS[units.value]
     const selectedUnit = unitConfig.symbol
     // if user selected "Celsius", this gets: { label: "Celsius", queryParam: "units=metric", symbol: "C" }
@@ -98,7 +88,7 @@ search.addEventListener("click", async (event)=>{
     resultDiv.appendChild(neededLocation)
     resultDiv.appendChild(aveTemperature)
     resultDiv.appendChild(otherItems)
-    
+    document.querySelectorAll(".showDailyTemp").forEach(el => el.remove());
     locationForm.appendChild(resultDiv)
     
     
