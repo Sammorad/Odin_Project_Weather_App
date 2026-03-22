@@ -10,28 +10,33 @@ body{
 .headings{
     display: flex;
     justify-content: space-between;
-    border: 2px solid black;
+    border: 1px solid;
     padding: 0 25px 0px;
     margin: 0px;
     
 
 }
 img{
-    height: 100px;
-    width: 80px;
+    height: 60px;
+    width: 50px;
 }
 .subheading{
     display: flex;
     justify-content: space-around;
     margin: 0px;
     padding: 0px;
+    align-items: center;
+    gap: 20px;
 
 }
 .location{
     /*location contains both the form and its displayed result*/
     justify-self: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     width: 85%;
-    border: solid black 2px;
+    
     
 }
 input, button{
@@ -41,13 +46,45 @@ input, button{
 .inputText{
     /*styling the input area*/
     width: 300px;
-    background-color: purple;
-    border-radius: 15px;
+    height: 30px;
+    padding: 10px 15px;
+    border: 2px solid #fff;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: border-color 0.3s;   
     
+}
+
+.inputText:focus{
+    outline: none;
+    border-color: #fff;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+}
+.tempDisplay{
+    /*improve desplay of temperature*/
+    font-size: 48px;
+    font-weight: bold;
+    color: #19B2FF;
+    margin: 0;
+}
+
+.aveTemperature{
+    margin: 20px 0;
 }
 .searchButton{
     /*to style the search button*/
-    width: 120px;
+    width: 100px;
+    height: 50px;
+    border-radius: 100px;
+    background-color: #fff;
+    color: #19B2FF;
+    font-weight: bold;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(177, 104, 104, 0.2);
+    margin-left: 10px;
 }
 .showDailyTemp{
     /*to style the area where the daily temperature, feellike, pressure and others are shown*/
@@ -58,24 +95,48 @@ input, button{
     justify-self: center;
     margin: 10px;
     align-items: center;
+    border: 1px;
+    border-radius: 25px;
    
 }
 .otheritems{
-  display: grid;
-  
+    display: grid;
+     
     grid-template-columns: repeat(2, 1fr);
-
-    border: solid black 2px;
     width: 80%;
+    margin: 10px;
+    gap: 15px;
     
+    
+}
+select{
+    padding: 10px;
+    border-radius: 8px;
+    height: 40px;
+    border: 1px solid #ddd;
+    background-color: white;
+    font-weight: bold;
+    cursor: pointer;
+    align-self: center;
     
 }
 .inners{
     display: flex;
     flex-direction: column;
     align-items: center;
-    border: solid black 2px;
-    margin: 10px;
+    border: solid #ddd 1px;
+    padding: 15px;
+    border-radius: 25px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
     
     
+}
+.inners h3{
+    margin: 5px 0;
+}
+.inners:hover{
+    background-color: #F5F5F5;
+    box-shadow: 0 4px 10px   rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
 }

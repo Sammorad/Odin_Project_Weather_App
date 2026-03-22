@@ -46,9 +46,10 @@ function createWeatherDetail(label, value){
   container.append(labelEl, valueEl)
   return container
 }
-document.querySelector(".location").addEventListener("submit", async (event)=>{
+document.querySelector(".location").addEventListener("submit", (event)=>{
     event.preventDefault()
-    try{
+ const handleWeatherFetch = async () =>{
+  try{
     const location = locationValue.value
       
     const unitConfig = CONFIG.UNITS[units.value]
@@ -100,6 +101,9 @@ document.querySelector(".location").addEventListener("submit", async (event)=>{
 
 }
 
+ }
+
+ handleWeatherFetch()
 
 
 
